@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "学习通深色模式",
+  "short_name": "学习通深色",
+  "version": "1.1.0",
+  "description": "为 i.chaoxing.com 及学习通课程页面自动启用舒适的深色模式，支持亮度与对比度调节。",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "*://*.chaoxing.com/*",
+    "*://*.xuexi365.com/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "学习通深色模式",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.chaoxing.com/*", "*://*.xuexi365.com/*"],
+      "js": ["vendor/darkreader.js", "content/content.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true
+    }
+  ]
+}
