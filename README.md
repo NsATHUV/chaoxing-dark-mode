@@ -1,94 +1,92 @@
-# 学习通深色模式
+<img align="left" width="96" src="icons/icon128.png" alt="学习通深色模式图标">
 
-![学习通深色模式](docs/promo.png)
+## 学习通深色模式
 
-由 NsATS 开发，与超星无官方关联。 · [隐私说明](PRIVACY.md) · [反馈问题](https://github.com/NsATHUV/chaoxing-dark-mode/issues) · [爱发电](https://ifdian.net/a/NSATSAIWhisper)
+[![Version 1.1.0](https://img.shields.io/badge/Version-1.1.0-D87038?style=flat-square)](manifest.json)
+[![Google Chrome](https://img.shields.io/badge/Browser-Chrome-4285F4?style=flat-square&logo=googlechrome&logoColor=white)](#安装)
+[![Microsoft Edge](https://img.shields.io/badge/Browser-Edge-009C92?style=flat-square)](#安装)
+[![Manifest V3](https://img.shields.io/badge/Manifest-V3-8969CA?style=flat-square)](manifest.json)
+[![Language zh_CN](https://img.shields.io/badge/Language-zh__CN-D84A4A?style=flat-square)](#使用)
+[![License MIT](https://img.shields.io/badge/License-MIT-3DA638?style=flat-square)](LICENSE)
 
-一个面向 **Microsoft Edge / Chrome** 的 Manifest V3 扩展，为 `i.chaoxing.com` 以及学习通各子域页面自动启用深色模式。
+为学习通网页版提供深色主题。打开课程自动生效，拖动滑块即可预览亮度和对比度。
 
-## 功能
+<br clear="left">
 
-- **自动生效**：打开或刷新学习通页面即进入深色模式，无需每次点击。
-- **覆盖课程 iframe**：内容脚本会注入所有 `chaoxing.com` 子框架，课程内容、资料、作业页面一起变暗。
-- **图片不反色**：默认使用逐元素配色引擎，照片、视频、二维码等媒体尽量保持原始颜色。
-- **亮度 / 对比度调节**：在扩展弹窗中实时调整，设置自动保存。
-- **自动兼容**：如果某个页面使用跨域样式，智能引擎无法完整取色，会自动切换为滤镜模式，避免出现“半白半黑”。
-- **一键开关 / 恢复默认**：临时需要原色页面时可立即关闭。
+**[下载源码 ZIP](https://github.com/NsATHUV/chaoxing-dark-mode/archive/refs/heads/main.zip)** · [安装](#安装) · [使用](#使用) · [隐私说明](PRIVACY.md) · [反馈问题](https://github.com/NsATHUV/chaoxing-dark-mode/issues) · [爱发电](https://ifdian.net/a/NSATSAIWhisper)
 
-## 安装（Edge）
+![学习通深色模式宣传图](docs/promo.png)
 
-1. [下载源码 ZIP](https://github.com/NsATHUV/chaoxing-dark-mode/archive/refs/heads/main.zip)，解压 到一个**固定目录**（以后不要删除或移动）。
-2. 在 Edge 地址栏打开 `edge://extensions/`。
-3. 打开左下角（或右侧）的 **开发人员模式**。
-4. 点击 **加载解压缩的扩展**，选择解压后的文件夹（里面应直接看到 `manifest.json`）。
-5. 打开或刷新 `https://i.chaoxing.com/`，页面应自动变暗。
+由 NsATS 独立开发，与超星无官方关联。
 
-> Chrome 的操作相同，地址为 `chrome://extensions/`。
+## 安装
 
-安装后，点击工具栏中的月亮图标即可打开设置面板。
+1. [下载 ZIP](https://github.com/NsATHUV/chaoxing-dark-mode/archive/refs/heads/main.zip) 并解压到固定位置。安装后请保留该文件夹。
+2. 在地址栏输入 `chrome://extensions/`（Chrome）或 `edge://extensions/`（Edge）。
+3. 开启**开发者模式**，点击**加载已解压的扩展程序**或**加载解压缩的扩展**，选择能直接看到 `manifest.json` 的文件夹。
+4. 打开[学习通](https://i.chaoxing.com/)。如果页面已经打开，刷新一次即可。
 
 ## 使用
 
-- 夜读、标准、高对比预设会自动开启深色模式。
-- 如果这个扩展让你夜里看课更舒服，欢迎[在爱发电支持 NsATS](https://ifdian.net/a/NSATSAIWhisper)。赞助完全自愿，所有功能免费。
-- 在项目根目录执行 node tools/test.cjs 运行模拟测试。
+点击浏览器工具栏中的月亮图标，选择预设，或拖动滑块微调。当前页面会实时预览，松开滑块后自动保存。
 
-- **总开关**：关闭后当前所有学习通页面恢复原色；重新打开后立即生效。
-- **亮度 / 对比度**：拖动滑块实时预览，松开后自动保存。
-- **恢复默认设置**：亮度、对比度回到 100%。
-- 设置通过浏览器账号同步（`chrome.storage.sync`）；未提供 sync 接口时使用 local，保存失败会在弹窗提示。
+| 预设 | 亮度 | 对比度 | 适用场景 |
+| :--- | ---: | ---: | :--- |
+| 夜读 | 85% | 95% | 熄灯后阅读长篇资料 |
+| 标准 | 100% | 100% | 日常看课、做题 |
+| 高对比 | 105% | 115% | 区分浅色文字和背景 |
 
-## 权限说明
+选择预设会开启深色模式。需要查看页面原色时，关闭总开关即可。**恢复默认设置**会重新开启深色模式，并将两项数值恢复至 100%。
+
+## 常见问题
+
+**为什么课程里有些区域仍然是白色？**
+
+扩展会处理支持域名下的页面和内嵌课程框架。浏览器内置 PDF 阅读器和其他域名的嵌入内容可能保留原色。少数页面加载跨域样式时可能短暂显示浅色。
+
+**为什么图片或二维码颜色异常？**
+
+扩展优先使用 Dark Reader 逐元素配色，尽量保留图片和视频原色。页面背景仍过亮时，扩展会切换到兼容滤镜，部分媒体可能反色。扫码时可临时关闭总开关，同时检查其他深色扩展是否也在处理当前站点。
+
+**如何反馈显示问题？**
+
+请在 [Issues](https://github.com/NsATHUV/chaoxing-dark-mode/issues) 中注明浏览器版本、页面类型、使用的预设和复现步骤。附图前请遮盖姓名、头像、学校、学号、成绩等信息。
+
+## 权限与隐私
 
 | 权限 | 用途 |
-| --- | --- |
-| `storage` | 保存开关、亮度、对比度设置 |
-| `*://*.chaoxing.com/*` | 只在学习通域名下注入深色样式 |
-| `*://*.xuexi365.com/*` | 读取学习通 CDN 上的样式和图片用于生成配色，并适配此域下的课程框架及页面 |
-| 后台 Service Worker | 读取当前页面自身的 CSS / 图片资源用于生成配色，不上传任何数据 |
+| :--- | :--- |
+| `storage` | 保存开关、亮度和对比度。优先使用浏览器同步存储，未提供同步接口时使用本地存储。 |
+| `*://*.chaoxing.com/*` | 为学习通页面和课程框架配色，读取相关样式和图片。 |
+| `*://*.xuexi365.com/*` | 适配该域下的课程页面与框架，读取相关样式和图片。 |
 
-扩展不会收集、上传或出售任何浏览数据，也不包含统计代码。
+配色在浏览器内完成。为减少加载时的白屏闪烁，扩展也会在网页本地存储中缓存上述偏好。详见[隐私说明](PRIVACY.md)。
 
-## 工作原理
+## 支持开发
 
-- 使用内置的 **Dark Reader 4.9.135** 引擎（MIT 协议）逐元素分析页面颜色，生成深色主题。
-- 内容脚本以 `document_start` + `all_frames` 注入，因此主页面和课程 iframe 都会处理。
-- 若页面背景在智能渲染后仍然过亮，自动回退到 CSS 反色滤镜；滤镜只作用于 `body` 的直接子元素，从而也能覆盖 iframe 内容。
-- 后台 Service Worker 处理 Dark Reader 的跨域资源请求，避免内容脚本受页面 CORS 限制。
+[![爱发电支持 NsATS](https://img.shields.io/badge/%E7%88%B1%E5%8F%91%E7%94%B5-%E6%94%AF%E6%8C%81_NsATS-946CE6?style=flat-square)](https://ifdian.net/a/NSATSAIWhisper)
 
-## 已知限制
+如果这个扩展让你夜里看课更舒服，欢迎[请我喝杯咖啡](https://ifdian.net/a/NSATSAIWhisper)。赞助完全自愿，所有功能免费。
 
-- PDF 阅读器、浏览器内置页面，以及 `chaoxing.com` 之外的跨域嵌入内容，可能仍保持浅色。
-- 自动兼容模式使用反色滤镜，颜色不如智能模式精确；个别页面（例如登录页二维码）可能出现反色，扫码时可临时关闭扩展。
-- 如果同时启用其他深色模式扩展，可能出现重复叠加；请只保留一个。
-- 页面刚打开后的 1–2 秒内，极少数使用跨域 CSS 的页面可能先显示浅色，然后自动切换为深色。
+<details>
+<summary><strong>开发、测试与打包</strong></summary>
 
-## 目录结构
+| 文件 | 作用 |
+| :--- | :--- |
+| [manifest.json](manifest.json) | 声明扩展权限、注入范围和入口 |
+| [content/content.js](content/content.js) | 在文档开始加载时应用主题，处理实时预览和兼容滤镜 |
+| [popup/](popup/) | 设置面板、预设和赞助入口 |
+| [background.js](background.js) | 通过 Service Worker 请求配色所需的跨域资源 |
+| [vendor/](vendor/) | 内置 Dark Reader 和第三方许可 |
+| [tools/](tools/) | 模拟测试和图标生成脚本 |
 
-```text
-chaoxing-dark-mode/
-├─ manifest.json
-├─ background.js
-├─ content/content.js
-├─ popup/popup.html
-├─ popup/popup.css
-├─ popup/popup.js
-├─ icons/icon16.png ... icon128.png
-├─ vendor/darkreader.js
-├─ vendor/DARKREADER-LICENSE.txt
-├─ tools/make_icons.py
-├─ README.md
-├─ THIRD_PARTY_NOTICES.md
-└─ LICENSE
-```
+- 在仓库根目录运行 `node tools/test.cjs`，检查实时预览、保存、开关和重置逻辑。
+- 修改代码后，在浏览器扩展管理页重新加载扩展，再刷新学习通页面。
+- 如需重新生成图标，安装 Pillow 后运行 `python tools/make_icons.py`。
+- 打包时将 `manifest.json` 直接放在 ZIP 根目录。
 
-## 开发与打包
+</details>
 
-- 修改代码后，在 `edge://extensions/` 点击扩展卡片上的 **重新加载**，再刷新学习通页面。
-- 图标由 `tools/make_icons.py` 生成（需要 Pillow）。
-- 打包时确保 `manifest.json` 位于 ZIP 根目录。
+## 开源许可
 
-## 第三方组件
-
-Dark Reader 4.9.135，MIT License，版权归 Dark Reader Ltd. 所有。完整许可见 `vendor/DARKREADER-LICENSE.txt`，修改说明见 `THIRD_PARTY_NOTICES.md`。
-
+本项目使用 [MIT 许可证](LICENSE)。内置 [Dark Reader](https://github.com/darkreader/darkreader) 4.9.135，版权归 Dark Reader Ltd. 所有。参见[第三方许可](vendor/DARKREADER-LICENSE.txt)和[本地修改说明](THIRD_PARTY_NOTICES.md)。
