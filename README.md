@@ -13,15 +13,23 @@
 
 <br clear="left">
 
-**[下载源码 ZIP](https://github.com/NsATHUV/chaoxing-dark-mode/archive/refs/heads/main.zip)** · [安装](#安装) · [使用](#使用) · [隐私说明](PRIVACY.md) · [反馈问题](https://github.com/NsATHUV/chaoxing-dark-mode/issues) · [爱发电](https://ifdian.net/a/NSATSAIWhisper)
-
-![学习通深色模式宣传图](docs/promo.png)
+**[下载 v1.1.0 安装包](https://github.com/NsATHUV/chaoxing-dark-mode/releases/download/v1.1.0/chaoxing-dark-mode-v1.1.0.zip)** · [效果预览](#效果预览) · [安装](#安装) · [使用](#使用) · [隐私说明](PRIVACY.md) · [反馈问题](https://github.com/NsATHUV/chaoxing-dark-mode/issues) · [爱发电](https://ifdian.net/a/NSATSAIWhisper)
 
 由 NsATS 独立开发，与超星无官方关联。
 
+## 效果预览
+
+[![学习通首页，展示深色导航和常用应用](docs/dark-mode-01.png)](docs/dark-mode-01.png)
+
+| 课程目录 | 章节测验 |
+| :---: | :---: |
+| [![课程目录与学习任务](docs/dark-mode-02.png)](docs/dark-mode-02.png) | [![章节测验题目与选项](docs/dark-mode-03.png)](docs/dark-mode-03.png) |
+
 ## 安装
 
-1. [下载 ZIP](https://github.com/NsATHUV/chaoxing-dark-mode/archive/refs/heads/main.zip) 并解压到固定位置。安装后请保留该文件夹。
+[版本记录](https://github.com/NsATHUV/chaoxing-dark-mode/releases) · [下载开发版源码](https://github.com/NsATHUV/chaoxing-dark-mode/archive/refs/heads/main.zip)
+
+1. [下载扩展 ZIP](https://github.com/NsATHUV/chaoxing-dark-mode/releases/download/v1.1.0/chaoxing-dark-mode-v1.1.0.zip) 并解压到固定位置。安装后请保留该文件夹。
 2. 在地址栏输入 `chrome://extensions/`（Chrome）或 `edge://extensions/`（Edge）。
 3. 开启**开发者模式**，点击**加载已解压的扩展程序**或**加载解压缩的扩展**，选择能直接看到 `manifest.json` 的文件夹。
 4. 打开[学习通](https://i.chaoxing.com/)。如果页面已经打开，刷新一次即可。
