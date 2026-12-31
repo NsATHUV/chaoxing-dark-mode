@@ -2,7 +2,7 @@
 
 ## 学习通深色模式
 
-[![Version 1.1.0](https://img.shields.io/badge/Version-1.1.0-D87038?style=flat-square)](manifest.json)
+[![Version 1.1.2](https://img.shields.io/badge/Version-1.1.2-D87038?style=flat-square)](manifest.json)
 [![Google Chrome](https://img.shields.io/badge/Browser-Chrome-4285F4?style=flat-square&logo=googlechrome&logoColor=white)](#安装)
 [![Microsoft Edge](https://img.shields.io/badge/Browser-Edge-009C92?style=flat-square)](#安装)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-8969CA?style=flat-square)](manifest.json)
@@ -13,7 +13,7 @@
 
 <br clear="left">
 
-**[下载 v1.1.0 安装包](https://github.com/NsATHUV/chaoxing-dark-mode/releases/download/v1.1.0/chaoxing-dark-mode-v1.1.0.zip)** · [效果预览](#效果预览) · [安装](#安装) · [使用](#使用) · [隐私说明](PRIVACY.md) · [反馈问题](https://github.com/NsATHUV/chaoxing-dark-mode/issues) · [爱发电](https://ifdian.net/a/NSATSAIWhisper)
+**[下载 v1.1.2 安装包](https://github.com/NsATHUV/chaoxing-dark-mode/releases/download/v1.1.2/chaoxing-dark-mode-v1.1.2.zip)** · [效果预览](#效果预览) · [安装](#安装) · [使用](#使用) · [隐私说明](PRIVACY.md) · [反馈问题](https://github.com/NsATHUV/chaoxing-dark-mode/issues) · [爱发电](https://ifdian.net/a/NSATSAIWhisper)
 
 由 NsATS 独立开发，与超星无官方关联。
 
@@ -29,7 +29,7 @@
 
 [版本记录](https://github.com/NsATHUV/chaoxing-dark-mode/releases) · [下载开发版源码](https://github.com/NsATHUV/chaoxing-dark-mode/archive/refs/heads/main.zip)
 
-1. [下载扩展 ZIP](https://github.com/NsATHUV/chaoxing-dark-mode/releases/download/v1.1.0/chaoxing-dark-mode-v1.1.0.zip) 并解压到固定位置。安装后请保留该文件夹。
+1. [下载扩展 ZIP](https://github.com/NsATHUV/chaoxing-dark-mode/releases/download/v1.1.2/chaoxing-dark-mode-v1.1.2.zip) 并解压到固定位置。安装后请保留该文件夹。
 2. 在地址栏输入 `chrome://extensions/`（Chrome）或 `edge://extensions/`（Edge）。
 3. 开启**开发者模式**，点击**加载已解压的扩展程序**或**加载解压缩的扩展**，选择能直接看到 `manifest.json` 的文件夹。
 4. 打开[学习通](https://i.chaoxing.com/)。如果页面已经打开，刷新一次即可。
@@ -45,6 +45,8 @@
 | 高对比 | 105% | 115% | 区分浅色文字和背景 |
 
 选择预设会开启深色模式。需要查看页面原色时，关闭总开关即可。**恢复默认设置**会重新开启深色模式，并将两项数值恢复至 100%。
+
+每个版本首次打开弹窗时，**更新日志**会自动展开一次。之后点击弹窗右下角的**更新日志**即可查看本次和以往版本的变化。
 
 ## 常见问题
 

@@ -16,6 +16,9 @@
   const STORAGE_KEY = 'cxDarkSettings';
   const CACHE_KEY = '__cx_dark_settings_v1__';
   const FILTER_CLASS = 'cx-dark-filter';
+  // Dark Reader 4.9.135 在上次的 fixes 为 null 时会跳过调色板更新。
+  // 从首次启用起就传入空对象，让滑块能实时更新已注册的颜色。
+  const DYNAMIC_FIXES = Object.freeze({});
 
   const DEFAULTS = Object.freeze({
     enabled: true,
@@ -293,7 +296,7 @@
       scrollbarColor: '#3a3f4b',
       selectionColor: '#3b4a7a',
       styleSystemControls: true
-    });
+    }, DYNAMIC_FIXES);
     engine = 'dynamic';
     autoFilter = false;
     scheduleThemeCheck();

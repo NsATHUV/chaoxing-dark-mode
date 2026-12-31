@@ -387,8 +387,30 @@ function bindEvents() {
   });
 }
 
+function initUpdates() {
+  const version = chrome.runtime.getManifest().version;
+  els.version.textContent = 'v' + version;
+  const toggle = document.getElementById('updatesToggle');
+  const updates = document.getElementById('updates');
+  function setOpen(open) {
+    updates.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+  toggle.addEventListener('click', () => setOpen(updates.hidden));
+
+  // 仅记录在扩展弹窗所属的本机存储，不与网页或其他设备共享。
+  try {
+    if (localStorage.getItem('cxLastShownVersion') !== version) {
+      localStorage.setItem('cxLastShownVersion', version);
+      setOpen(true);
+    }
+  } catch {
+    // 存储不可用时仍可手动展开。
+  }
+}
+
 async function init() {
-  els.version.textContent = 'v' + chrome.runtime.getManifest().version;
+  initUpdates();
   [settings, activeTab] = await Promise.all([loadSettings(), queryActiveTab()]);
   render();
   bindEvents();

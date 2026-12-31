@@ -71,8 +71,23 @@
       <footer class="footer">
         <span id="feedback" role="status">设置自动保存</span>
         <a id="sponsor" target="_blank" rel="noopener noreferrer" hidden>♡ 赞助作者 ↗</a>
-        <span id="version">v1.1.0</span>
+        <button id="updatesToggle" type="button" aria-expanded="false" aria-controls="updates">
+          更新日志 <span id="version"></span>
+        </button>
       </footer>
+
+      <section id="updates" aria-label="更新日志" hidden>
+        <h2>v1.1.2</h2>
+        <ul>
+          <li>拖动亮度和对比度滑块时，页面和内嵌课程会实时变色，无需刷新。</li>
+          <li>Edge 版恢复了「赞助作者」入口。</li>
+          <li>现在可以在弹窗底部查看更新日志。</li>
+        </ul>
+        <h2>v1.1.1</h2>
+        <p>扩展名称和简介支持中文和英文。</p>
+        <h2>v1.1.0</h2>
+        <p>新增夜读、标准和高对比三种预设。</p>
+      </section>
     </main>
 
     <script src="sponsor.js"></script>

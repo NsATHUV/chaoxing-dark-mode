@@ -13,14 +13,26 @@ const chrome = {
     sendMessage:(id,msg,...args)=>listener(msg,{},args.pop())}
 };
 const el = () => ({classList:{remove:quiet,toggle:quiet}, style:{setProperty:quiet,removeProperty:quiet},
-  closest:el,addEventListener(k,f){this[k]=f}});
+  closest:el,setAttribute(k,v){this[k]=v},addEventListener(k,f){this[k]=f}});
 const fields = {};
 const document = {documentElement:el(),getElementById:id=>fields[id] ||= el(),querySelectorAll:()=>[],addEventListener:quiet};
 const env = {document,window:el(),URL,chrome,setTimeout,clearTimeout,console};
 vm.runInNewContext(read('content/content.js'),{...env,requestAnimationFrame:f=>{frame=f;return 1},
   DarkReader:{enable:t=>theme=t,isEnabled:()=>!!theme,disable:()=>theme=null}});
+const shown = new Map();
+env.localStorage = {getItem:key=>shown.get(key),setItem:(key,value)=>shown.set(key,value)};
 vm.runInNewContext(read('popup/sponsor.js')+read('popup/popup.js'),env);
 setImmediate(()=>{
+  const version = chrome.runtime.getManifest().version;
+  assert.ok(read('popup/popup.html').includes(`<h2>v${version}</h2>`));
+  assert.equal(shown.get('cxLastShownVersion'),version);
+  assert.equal(fields.updates.hidden,false);
+  fields.updatesToggle.click();
+  assert.equal(fields.updates.hidden,true);
+  assert.equal(fields.updatesToggle['aria-expanded'],'false');
+  fields.updatesToggle.click();
+  assert.equal(fields.updates.hidden,false);
+  assert.equal(fields.updatesToggle['aria-expanded'],'true');
   for(const value of [88,89,90]) {
     fields.brightness.value=value;
     fields.brightness.input();
