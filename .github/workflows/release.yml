@@ -29,12 +29,25 @@ jobs:
           else
             python3 tools/package.py
           fi
-          sha256sum dist/*.zip
+          sha256sum dist/*.zip > "$RUNNER_TEMP/packages.sha256"
+          python3 tools/package.py
+          sha256sum -c "$RUNNER_TEMP/packages.sha256"
       - uses: actions/upload-artifact@v4
         with:
           name: packages
           path: dist/*.zip
           if-no-files-found: error
+
+  configured:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Verify publishing configuration without sending a release
+        env:
+          CLIENT: ${{ secrets.EDGE_CLIENT_ID }}
+          KEY: ${{ secrets.EDGE_API_KEY }}
+        run: test -n "$CLIENT" && test -n "$KEY"
 
   release:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')

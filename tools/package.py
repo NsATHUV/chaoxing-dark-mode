@@ -3,7 +3,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZipFile, ZIP_DEFLATED, ZipInfo
 
 manifest = json.loads(Path('manifest.json').read_text('utf8'))
 version = manifest['version']
@@ -33,7 +33,10 @@ for target in ('github', 'edge'):
             data = Path(file).read_bytes()
             if file == 'popup/sponsor.js' and target == 'edge':
                 data = b"const SPONSOR_URL = '';\n"
-            archive.writestr(file, data)
+            entry = ZipInfo(file, date_time=(2020, 1, 1, 0, 0, 0))
+            entry.create_system = 3
+            entry.external_attr = 0o100644 << 16
+            archive.writestr(entry, data, compress_type=ZIP_DEFLATED)
     with ZipFile(name) as archive:
         if archive.testzip() or set(archive.namelist()) != set(files):
             sys.exit('Invalid archive')
